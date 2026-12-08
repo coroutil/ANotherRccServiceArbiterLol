@@ -30,6 +30,19 @@ public class RenewLeaseController : ControllerBase
 
     private static async Task<bool> RenewLease(string gameId, int expirationInSeconds)
     {
+        /* validation check start */
+        if (!Request.Headers.TryGetValue("Authorization", out var authHeader))
+            return Error.Create(401, "Unauthorized");
+
+        var AccessKey = Configuration.GetStringFlag("DFStringAccessKey");
+        var token = authHeader.ToString();
+
+        if (!token.StartsWith("Bearer ") || token.Substring("Bearer ".Length).Trim() != AccessKey)
+        {
+            return Error.Create(401, "Unauthorized");
+        }
+        /* validation check end */
+    
         using var client = new HttpClient();
 
         try
