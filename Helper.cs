@@ -128,11 +128,14 @@ public static class Helper
     public static string fixitup(string input)//, out string output)
     {
         string output = "";
-        output = input.Trim().Replace("\r", "").Replace("\n", "").Replace(" ", "").Replace('-', '+').Replace('_', '/');
-        int mod = output.Length % 4;
-        if (mod == 2) output += "==";
-        else if (mod == 3) output += "=";
-        else if (mod == 1) return "diddy";
+        output = input.Trim().Replace("\r", "").Replace("\n", "").Replace(" ", "")/*.Replace('-', '+')*/.Replace('_', '/');
+        if(!output.EndsWith("}")) 
+        {
+            int mod = output.Length % 4;
+            if (mod == 2) output += "==";
+            else if (mod == 3) output += "=";
+            else if (mod == 1) throw new Exception("Failed to parse data");
+        }
 
         try
         {
@@ -141,7 +144,11 @@ public static class Helper
         }
         catch
         {
-            return "diddy";
+            if (output.EndsWith("}"))
+                return output;
+            else
+                throw new Exception("Failed to parse Base64 string");
+
         }
     }
 

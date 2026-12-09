@@ -82,8 +82,8 @@ public class StartGameController : ControllerBase
 
                 // we need to pass on args to gameserver
                 args.Insert(0, LuaValue.FromNumber(raknetPort)); // gameserver port
-                args.Add(LuaValue.FromNumber(request.Id)); // placeid
-                args.Add(LuaValue.FromString(jobId)); // jobId
+                args.Insert(1, LuaValue.FromNumber(request.Id)); // placeid
+                args.Insert(2, LuaValue.FromString(jobId)); // jobId
 
                 if (Configuration.GetFlag("FFlagRCCServiceOnlySpeaksJSON")) {
                     script = Helper.ProcessArguments(script, args);
