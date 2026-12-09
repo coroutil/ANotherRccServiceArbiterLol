@@ -56,13 +56,12 @@ public class StartGameController : ControllerBase
 
                 RCCServicePool.RegisterProcess(rcc);
 
-                int raknetPort;
+                int raknetPort = Helper.GetAvailablePort(Configuration.GetIntFlag("DFIntGameServerMinPort"), Configuration.GetIntFlag("DFIntGameServerMaxPort"), "UDP");
                 int publicPort;
                 ReverseProxy? proxy = null;
 
                 if (Configuration.GetFlag("FFlagUseReverseProxy"))
                 {
-                    raknetPort = Helper.GetAvailablePort(Configuration.GetIntFlag("DFIntGameServerMinPort"), Configuration.GetIntFlag("DFIntGameServerMaxPort"), "UDP");
                     int proxyPort = Helper.GetGameServerPort();
 
                     proxy = new ReverseProxy(proxyPort, raknetPort);
@@ -74,7 +73,6 @@ public class StartGameController : ControllerBase
                 }
                 else
                 {
-                    raknetPort = Helper.GetGameServerPort();
                     publicPort = raknetPort;
 
                     Logger.Debug($"Reverse proxy disabled: public={publicPort}");
